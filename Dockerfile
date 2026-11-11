@@ -1,23 +1,24 @@
 # ---- Stage 1: Build ----
 # Installs all dependencies and builds the React client with Vite.
-FROM oven/bun:latest AS builder
+ARG BUN_VERSION=1.2.20
+FROM oven/bun:${BUN_VERSION}-alpine AS builder
 
 WORKDIR /app
 
 COPY package*.json bun.lock* ./
-RUN bun install
+RUN bun install --frozen-lockfile
 
 COPY . .
 RUN bun run build
 
 # ---- Stage 2: Runner ----
 # Lean production image — only production bun modules and built assets.
-FROM oven/bun:latest AS runner
+FROM oven/bun:${BUN_VERSION}-alpine AS runner
 
 WORKDIR /app
 
 COPY package*.json bun.lock* ./
-RUN bun install --production
+RUN bun install --frozen-lockfile --production
 
 # Copy server source (bun runs it directly at startup)
 COPY src/server ./src/server
@@ -29,6 +30,7 @@ COPY --from=builder /app/dist ./client/dist
 
 # Run as a non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN chown -R appuser:appgroup /app
 USER appuser
 
 EXPOSE 3000

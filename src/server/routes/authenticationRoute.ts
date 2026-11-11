@@ -1,9 +1,8 @@
-import { NextFunction, Request, Response, Router } from 'express';
+import { NextFunction, Request, response, Response, Router } from 'express';
 import passport from 'passport';
 import UserService from '../services/userService';
 import ChorelistService from '../services/choreListService';
 import { authenticatedMiddleware } from '../middleware/authenticatedMiddleware';
-import { toObjectId } from '../utils/idValidator';
 
 export const createAuthenticationroutes = (
   _userService: UserService,
@@ -197,10 +196,11 @@ export const createAuthenticationroutes = (
           return _response.status(400).json({ errmsg });
         }
         const user = await _userService.getUserbyEmailAddressAsync(
-          _request.body.emailAddress,
+          _request.body.emailAddress?.trim().toLowerCase(),
         );
-        if (user === null || _request.body.emailAddress !== user.emailAddress) {
+        if (!user) {
           return _response.status(200).json({
+            response: false,
             errmsg:
               'If an account with that email exists, you will receive an email with instructions.',
           });
