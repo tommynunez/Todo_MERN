@@ -1,7 +1,6 @@
 # ---- Stage 1: Build ----
 # Installs all dependencies and builds the React client with Vite.
-ARG BUN_VERSION=1.2.20
-FROM oven/bun:${BUN_VERSION}-alpine AS builder
+FROM oven/bun@sha256:5ade1ec6fc2b74f825d48d33d98d7450fb960426d5d0df9a8f27b419da832012 AS builder
 
 WORKDIR /app
 
@@ -13,7 +12,7 @@ RUN bun run build
 
 # ---- Stage 2: Runner ----
 # Lean production image — only production bun modules and built assets.
-FROM oven/bun:${BUN_VERSION}-alpine AS runner
+FROM oven/bun@sha256:5ade1ec6fc2b74f825d48d33d98d7450fb960426d5d0df9a8f27b419da832012 AS runner
 
 WORKDIR /app
 
