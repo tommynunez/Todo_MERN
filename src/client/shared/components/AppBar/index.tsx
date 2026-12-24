@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Bars3Icon, MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { useApplicationContext } from '@/client/shared/context/ApplicationContext';
 import { BrandMark } from '@/client/shared/components/BrandMark';
+import { useAuthorization } from '../../hooks/useAuthorization';
 
 export function AppBar() {
   const [open, setOpen] = useState(false);
   const { isDark, toggleDarkMode } = useApplicationContext();
+  const { isAuthenticated } = useAuthorization();
 
   return (
     <header className="w-full bg-white dark:bg-vscode-bg border-b border-gray-200 dark:border-vscode-border shadow-sm">
@@ -25,7 +27,7 @@ export function AppBar() {
               href="#"
               className="transition-colors hover:text-vscode-blue dark:hover:text-vscode-blue"
             >
-              Login
+              {isAuthenticated ? 'Log Out' : 'Login'}
             </a>
           </nav>
           <button

@@ -146,7 +146,7 @@ export default class AuthenticationService implements IAuthenticationService {
 
   async forgotPassword(email: string): Promise<IAuthenticationResponse> {
     try {
-      const response = await axiosInstance.post('/forgotpassword', {
+      await axiosInstance.post('/forgotpassword', {
         email,
       });
       return {

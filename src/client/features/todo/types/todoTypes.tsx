@@ -3,7 +3,12 @@ export interface ITodo {
   userId: string;
   choreListId: string;
   name: string;
-  complete: { by: string; isCompleted: boolean; completedDate: Date }[];
+  complete: {
+    by: string;
+    isCompleted?: boolean;
+    completed?: boolean;
+    completedDate?: Date | null;
+  }[];
 }
 
 export interface ITodoListResponse {

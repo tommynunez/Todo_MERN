@@ -1,5 +1,6 @@
 import { Navigate, RouteObject, useRoutes } from 'react-router-dom';
 import { UnauthenticatedLayout } from '@/client/shared/components/layout/unauthenticated';
+import { AuthenticatedLayout } from '@/client/shared/components/layout/authenticated';
 import { LoginPage } from '@/client/features/authentication/pages/Login';
 import { ForgotPasswordPage } from '@/client/features/authentication/pages/ForgotPassword';
 import { ResetPasswordPage } from '@/client/features/authentication/pages/ResetPassword';
@@ -7,6 +8,7 @@ import { EmailConfirmationPage } from '@/client/features/authentication/pages/Em
 import { HomePage } from '@/client/features/home/pages/home';
 import { SignUp } from '@/client/features/authentication/pages/Signup';
 import { loggingMiddelware } from './shared/middleware/loggingMiddleware';
+import { OverView } from './features/todo/pages/Overview';
 
 const unauthenticatedRoutes: RouteObject[] = [
   {
@@ -47,12 +49,17 @@ const unauthenticatedRoutes: RouteObject[] = [
 
 const authenticatedRoutes: RouteObject[] = [
   {
-    path: '/dashboard',
-    element: <div />,
-  },
-  {
-    path: '*',
-    element: <Navigate to="/dashboard" replace />,
+    element: <AuthenticatedLayout />,
+    children: [
+      {
+        path: '/overview',
+        element: <OverView />,
+      },
+      {
+        path: '*',
+        element: <Navigate to="/overview" replace />,
+      },
+    ],
   },
 ];
 
