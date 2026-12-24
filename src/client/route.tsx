@@ -6,11 +6,13 @@ import { ResetPasswordPage } from '@/client/features/authentication/pages/ResetP
 import { EmailConfirmationPage } from '@/client/features/authentication/pages/EmailConfirmation';
 import { HomePage } from '@/client/features/home/pages/home';
 import { SignUp } from '@/client/features/authentication/pages/Signup';
+import { loggingMiddelware } from './shared/middleware/loggingMiddleware';
 
 const unauthenticatedRoutes: RouteObject[] = [
   {
     path: '/',
     element: <HomePage />,
+    middleware: [loggingMiddelware],
   },
   {
     element: <UnauthenticatedLayout />,

@@ -3,7 +3,7 @@ import {
   CheckBadgeIcon,
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline';
-import { H1, P } from '@/client/shared';
+import { P } from '@/client/shared';
 import { Link } from 'react-router-dom';
 import {
   authCardClassName,
